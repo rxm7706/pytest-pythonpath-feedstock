@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: pytest-pythonpath
+  version: "0.7.4"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/p/pytest-pythonpath/pytest-pythonpath-${{ version }}.tar.gz
+  sha256: 64e195b23a8f8c0c631fb16882d9ad6fa4137ed1f2961ddd15d52065cd435db6
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python 3.10.*  # upstream cannot run on the 3.11 floor
+    - pip
+    - setuptools
+  run:
+    - python 3.10.*
+    - pytest >=2.5.2,<7
+
+tests:
+  - python:
+      imports:
+        - pytest_pythonpath
+      pip_check: true
+      python_version: 3.10.*
+about:
+  summary: pytest plugin for adding to the PYTHONPATH from command line or configs.
+  license: MIT
+  license_file: LICENSE.txt
+  homepage: https://github.com/bigsassy/pytest-pythonpath
+
+extra:
+  recipe-maintainers:
+    - rxm7706
